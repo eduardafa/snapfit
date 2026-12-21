@@ -166,8 +166,8 @@ impl cosmic::Application for Applet {
     }
 
     fn view(&self) -> Element<'_, Message> {
-        // The full-color Mosaic icon, at the size of the panel's symbolic icons.
-        let (width, height) = self.core.applet.suggested_size(true);
+        // The full-color Mosaic icon, at the panel's size for color icons.
+        let (width, height) = self.core.applet.suggested_size(false);
         let icon = widget::icon(widget::icon::from_name(ICON).size(width).into())
             .width(Length::Fixed(f32::from(width)))
             .height(Length::Fixed(f32::from(height)));
@@ -176,7 +176,7 @@ impl cosmic::Application for Applet {
             .autosize_window(
                 self.core
                     .applet
-                    .button_from_element(icon, true)
+                    .button_from_element(icon, false)
                     .on_press(Message::TogglePopup),
             )
             .into()
