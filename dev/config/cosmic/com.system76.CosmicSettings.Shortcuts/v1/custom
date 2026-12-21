@@ -1,0 +1,17 @@
+{
+    // Rectangle-style layout (Ctrl+Alt on Linux = Ctrl+Option on macOS)
+    (modifiers: [Ctrl, Alt], key: "Left"): SnapWindow(LeftHalf),
+    (modifiers: [Ctrl, Alt], key: "Right"): SnapWindow(RightHalf),
+    (modifiers: [Ctrl, Alt], key: "Up"): SnapWindow(TopHalf),
+    (modifiers: [Ctrl, Alt], key: "Down"): SnapWindow(BottomHalf),
+    (modifiers: [Ctrl, Alt], key: "u"): SnapWindow(TopLeft),
+    (modifiers: [Ctrl, Alt], key: "i"): SnapWindow(TopRight),
+    (modifiers: [Ctrl, Alt], key: "j"): SnapWindow(BottomLeft),
+    (modifiers: [Ctrl, Alt], key: "k"): SnapWindow(BottomRight),
+    (modifiers: [Ctrl, Alt], key: "d"): SnapWindow(LeftThird),
+    (modifiers: [Ctrl, Alt], key: "f"): SnapWindow(CenterThird),
+    (modifiers: [Ctrl, Alt], key: "g"): SnapWindow(RightThird),
+    (modifiers: [Ctrl, Alt], key: "e"): SnapWindow(LeftTwoThirds),
+    (modifiers: [Ctrl, Alt], key: "t"): SnapWindow(RightTwoThirds),
+    (modifiers: [Ctrl, Alt], key: "c"): SnapWindow(Center),
+}

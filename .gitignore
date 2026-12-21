@@ -1,0 +1,7 @@
+target/
+# test-run output and state written by dev/run-nested.sh
+dev/*.log
+dev/config/*
+!dev/config/cosmic/
+dev/config/cosmic/*
+!dev/config/cosmic/com.system76.CosmicSettings.Shortcuts/
