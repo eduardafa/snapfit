@@ -31,6 +31,17 @@ Rectangle's layout, with Ctrl+Alt in place of Ctrl+Option (Alt is the Option key
 | Ctrl+Alt + E / T | Left or right two thirds |
 | Ctrl+Alt + C | Center |
 
+## Install
+
+1. Install the patched compositor (see [Status](#status)); without it the shortcuts do nothing.
+2. Install the app for your user, with its launcher entry and icon:
+
+   ```
+   just install
+   ```
+
+   Cosmic Snap then shows up in the app launcher. `just uninstall` removes it.
+
 ## Development
 
 Clone the three repos side by side, with the two forks on their `rectangle-snapping` branch:
