@@ -308,15 +308,17 @@ impl cosmic::Application for App {
                     .into()
             }
         };
-        let tabs = widget::row::with_capacity(3)
-            .spacing(spacing.space_xxs)
-            .push(tab(
+        let tabs = widget::flex_row(vec![
+            tab(
                 "Keyboard Shortcuts",
                 "input-keyboard-symbolic",
                 Tab::Shortcuts,
-            ))
-            .push(tab("Snap Areas", "view-grid-symbolic", Tab::SnapAreas))
-            .push(tab("Settings", "emblem-system-symbolic", Tab::Settings));
+            ),
+            tab("Snap Areas", "view-grid-symbolic", Tab::SnapAreas),
+            tab("Settings", "emblem-system-symbolic", Tab::Settings),
+        ])
+        .column_spacing(spacing.space_xxs)
+        .row_spacing(spacing.space_xxs);
 
         let mut content = widget::column::with_capacity(3)
             .spacing(spacing.space_m)
@@ -393,7 +395,7 @@ impl App {
         let columns = widget::flex_row(columns)
             .column_spacing(spacing.space_l)
             .row_spacing(spacing.space_m)
-            .min_item_width(380.0)
+            .min_item_width(420.0)
             .width(Length::Fill);
         widget::column::with_capacity(2)
             .spacing(spacing.space_m)
@@ -413,22 +415,19 @@ impl App {
         let field: Element<'_, Message> = if self.recording == Some(index) {
             widget::button::suggested("Press keys…")
                 .on_press(Message::CancelRecording)
-                .width(Length::Fixed(150.0))
                 .into()
         } else {
             let button = match bindings.as_slice() {
-                // no shortcut yet: a flat, unfilled button
+                // no shortcut yet: accent-colored text, no fill
                 [] => widget::button::text("Record shortcut")
-                    .leading_icon(widget::icon::from_name("media-record-symbolic"))
-                    .on_press(Message::Record(index))
-                    .width(Length::Fixed(150.0)),
-                [only] => widget::button::standard(keys::compact(only))
-                    .on_press(Message::Record(index))
-                    .width(Length::Fixed(150.0)),
+                    .class(cosmic::theme::Button::Link)
+                    .on_press(Message::Record(index)),
+                [only] => {
+                    widget::button::standard(keys::compact(only)).on_press(Message::Record(index))
+                }
                 [first, rest @ ..] => {
                     widget::button::standard(format!("{} +{}", keys::compact(first), rest.len()))
                         .on_press(Message::Record(index))
-                        .width(Length::Fixed(150.0))
                 }
             };
             if bindings.len() > 1 {
@@ -532,7 +531,7 @@ impl App {
                     .add(
                         settings::item::builder("Gaps between windows")
                             .description("Space around snapped and tiled windows")
-                            .control(slider_row(
+                            .flex_control(slider_row(
                                 widget::slider(self.min_gap..=40, self.gap, Message::Gap)
                                     .width(Length::Fixed(180.0))
                                     .into(),
@@ -564,7 +563,7 @@ impl App {
                     .add(
                         settings::item::builder("Almost Maximize size")
                             .description("How much of the screen Almost Maximize fills")
-                            .control(slider_row(
+                            .flex_control(slider_row(
                                 widget::slider(50..=100, percent, Message::AlmostMaximize)
                                     .width(Length::Fixed(180.0))
                                     .into(),
@@ -579,7 +578,7 @@ impl App {
                             "Put back the default shortcuts, snap areas and settings. \
                              Your other custom shortcuts are kept.",
                         )
-                        .control(
+                        .flex_control(
                             widget::button::destructive("Restore")
                                 .on_press(Message::RestoreDefaults),
                         ),
@@ -710,13 +709,14 @@ fn binding_modifiers(modifiers: Modifiers) -> BindingModifiers {
 
 /// Three cells side by side, for the snap area layout.
 fn row3<'a>(cells: [Element<'a, Message>; 3]) -> Element<'a, Message> {
-    let mut row = widget::row::with_capacity(3)
-        .spacing(cosmic::theme::spacing().space_m)
-        .align_y(Alignment::Center);
-    for cell in cells {
-        row = row.push(cell);
-    }
-    row.into()
+    let spacing = cosmic::theme::spacing();
+    // side by side when there is room, stacked when the window is narrow
+    widget::flex_row(cells.into())
+        .column_spacing(spacing.space_m)
+        .row_spacing(spacing.space_s)
+        .min_item_width(200.0)
+        .width(Length::Fill)
+        .into()
 }
 
 fn clear_button<'a>(index: usize, enabled: bool) -> Element<'a, Message> {
