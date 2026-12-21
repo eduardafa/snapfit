@@ -25,7 +25,7 @@ use cosmic_settings_config::shortcuts::action::{SnapPosition, WindowAdjustment};
 use cosmic_settings_config::shortcuts::{Action, Shortcuts};
 
 const COMP_CONFIG_ID: &str = "com.system76.CosmicComp";
-const ICON: &str = "io.github.eduardafa.Snapfit-symbolic";
+const ICON: &str = "io.github.eduardafa.Snapfit";
 
 /// The shortcuts listed in the popup, as a reminder.
 const REMINDERS: [(&str, Action); 6] = [
@@ -166,12 +166,17 @@ impl cosmic::Application for Applet {
     }
 
     fn view(&self) -> Element<'_, Message> {
+        // The full-color Mosaic icon, at the size of the panel's symbolic icons.
+        let (width, height) = self.core.applet.suggested_size(true);
+        let icon = widget::icon(widget::icon::from_name(ICON).size(width).into())
+            .width(Length::Fixed(f32::from(width)))
+            .height(Length::Fixed(f32::from(height)));
         self.core
             .applet
             .autosize_window(
                 self.core
                     .applet
-                    .icon_button(ICON)
+                    .button_from_element(icon, true)
                     .on_press(Message::TogglePopup),
             )
             .into()
