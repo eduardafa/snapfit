@@ -1007,17 +1007,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmic-snap"
-version = "0.1.0"
-dependencies = [
- "cosmic-settings-config 1.12.0",
- "libcosmic",
- "tracing",
- "tracing-subscriber",
- "xkbcommon 0.9.0",
-]
-
-[[package]]
 name = "cosmic-text"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4683,6 +4672,17 @@ checksum = "eeb7109d23f319619d4cc0de5464613c8b7b1a09db2774a58101459cf6be2f10"
 dependencies = [
  "borsh",
  "serde_core",
+]
+
+[[package]]
+name = "snapfit"
+version = "0.1.0"
+dependencies = [
+ "cosmic-settings-config 1.12.0",
+ "libcosmic",
+ "tracing",
+ "tracing-subscriber",
+ "xkbcommon 0.9.0",
 ]
 
 [[package]]

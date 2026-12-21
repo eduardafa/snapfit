@@ -44,7 +44,7 @@ impl cosmic::Application for App {
     type Flags = ();
     type Message = Message;
 
-    const APP_ID: &'static str = "io.github.eduardafa.CosmicSnap";
+    const APP_ID: &'static str = "io.github.eduardafa.Snapfit";
 
     fn core(&self) -> &cosmic::Core {
         &self.core
@@ -71,9 +71,9 @@ impl cosmic::Application for App {
             recording: None,
             notice: None,
         };
-        app.set_header_title("Cosmic Snap".into());
+        app.set_header_title("Snapfit".into());
         let title = match app.core.main_window_id() {
-            Some(id) => app.set_window_title("Cosmic Snap".into(), id),
+            Some(id) => app.set_window_title("Snapfit".into(), id),
             None => Task::none(),
         };
         (app, title)

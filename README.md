@@ -1,4 +1,4 @@
-# Cosmic Snap
+# Snapfit
 
 Rectangle-style window snapping for the [COSMIC](https://system76.com/cosmic) desktop on Linux.
 
@@ -40,14 +40,14 @@ Rectangle's layout, with Ctrl+Alt in place of Ctrl+Option (Alt is the Option key
    just install
    ```
 
-   Cosmic Snap then shows up in the app launcher. `just uninstall` removes it.
+   Snapfit then shows up in the app launcher. `just uninstall` removes it.
 
 ## Development
 
 Clone the three repos side by side, with the two forks on their `rectangle-snapping` branch:
 
 ```
-cosmic-snap/
+workspace/
 ├── app/                      # this repo
 ├── cosmic-comp/              # eduardafa/cosmic-comp
 └── cosmic-settings-daemon/   # eduardafa/cosmic-settings-daemon

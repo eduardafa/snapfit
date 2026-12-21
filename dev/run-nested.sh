@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the locally built cosmic-comp in a window inside the current session.
 # It uses dev/config instead of ~/.config, so your real settings are never touched.
-# A terminal and the Cosmic Snap app open inside it; close the compositor window (or Ctrl+C here) to stop.
+# A terminal and the Snapfit app open inside it; close the compositor window (or Ctrl+C here) to stop.
 set -euo pipefail
 # dev/ lives in the app repo; the forks are its siblings in the workspace folder.
 dev="$(cd "$(dirname "$0")" && pwd)"
@@ -33,7 +33,7 @@ done
 
 echo "nested compositor on $sock (log: $log)"
 WAYLAND_DISPLAY="$sock" cosmic-term >/dev/null 2>&1 &
-app="$root/app/target/debug/cosmic-snap"
+app="$root/app/target/debug/snapfit"
 if [ -x "$app" ]; then
     WAYLAND_DISPLAY="$sock" "$app" >"$dev/app.log" 2>&1 &
 fi

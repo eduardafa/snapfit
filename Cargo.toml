@@ -1,10 +1,10 @@
 [package]
-name = "cosmic-snap"
+name = "snapfit"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Rectangle-style window snapping shortcuts for the COSMIC desktop"
-repository = "https://github.com/eduardafa/cosmic-snap"
+repository = "https://github.com/eduardafa/snapfit"
 
 [dependencies]
 # Local checkout on the rectangle-snapping branch, which adds Action::SnapWindow.

@@ -13,7 +13,7 @@ cd "$comp"
 cargo build --release >&2
 
 commit="$(git rev-parse --short HEAD)"
-version="0.1~$(date +%s)~cosmicsnap~${commit}"
+version="0.1~$(date +%s)~snapfit~${commit}"
 arch="$(dpkg --print-architecture)"
 stage="$comp/target/deb/cosmic-comp_${version}_${arch}"
 
@@ -35,8 +35,8 @@ Depends: libc6 (>= 2.39), libdisplay-info1 (>= 0.1.1), libgbm1 (>= 21.3.0~rc1), 
 Recommends: cosmic-session, libgl1-mesa-dri
 Section: x11
 Priority: optional
-Homepage: https://github.com/eduardafa/cosmic-snap
-Description: COSMIC compositor with Rectangle-style snapping (cosmic-snap)
+Homepage: https://github.com/eduardafa/snapfit
+Description: COSMIC compositor with Rectangle-style snapping (Snapfit)
  cosmic-comp built from the rectangle-snapping branch of
  github.com/eduardafa/cosmic-comp (commit ${commit}). Adds the SnapWindow
  shortcut action: halves, quarters, thirds, two thirds and center.

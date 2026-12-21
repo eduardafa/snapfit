@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Cosmic Snap
+Name=Snapfit
 GenericName=Window Snapping
 Comment=Choose keyboard shortcuts for snapping windows to halves, thirds and corners
-Exec=cosmic-snap
-Icon=io.github.eduardafa.CosmicSnap
+Exec=snapfit
+Icon=io.github.eduardafa.Snapfit
 Terminal=false
 Categories=Settings;DesktopSettings;
 Keywords=window;snap;tile;rectangle;shortcut;thirds;halves;

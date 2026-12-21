@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-//! Cosmic Snap: Rectangle-style window snapping shortcuts for COSMIC.
+//! Snapfit: Rectangle-style window snapping shortcuts for COSMIC.
 //!
 //! The snapping itself happens in the compositor (cosmic-comp, rectangle-snapping
 //! branch). This app is the preferences window for its shortcuts.
