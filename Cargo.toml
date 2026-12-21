@@ -9,6 +9,9 @@ repository = "https://github.com/eduardafa/snapfit"
 [dependencies]
 # Local checkout on the rectangle-snapping branch, which adds Action::SnapWindow.
 cosmic-settings-config = { path = "../cosmic-settings-daemon/config" }
+# Local checkout on the rectangle-snapping branch, which adds the `snapping` settings.
+cosmic-comp-config = { path = "../cosmic-comp/cosmic-comp-config" }
+serde = "1"
 tracing = "0.1"
 xkbcommon = "0.9"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
@@ -16,4 +19,4 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 [dependencies.libcosmic]
 git = "https://github.com/pop-os/libcosmic.git"
 default-features = false
-features = ["winit", "wayland", "tokio", "multi-window", "single-instance"]
+features = ["winit", "wayland", "tokio", "multi-window", "single-instance", "applet"]

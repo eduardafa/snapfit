@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Snapfit
+Comment=Shows that Snapfit window snapping is active, with quick settings
+Exec=snapfit-applet
+Icon=io.github.eduardafa.Snapfit-symbolic
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Snapfit;window;snap;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicShrinkable=true
+X-HostWaylandDisplay=true
+X-CosmicHoverPopup=Auto
