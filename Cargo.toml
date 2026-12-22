@@ -12,6 +12,8 @@ cosmic-settings-config = { path = "../cosmic-settings-daemon/config" }
 # Local checkout on the rectangle-snapping branch, which adds the `snapping` settings.
 cosmic-comp-config = { path = "../cosmic-comp/cosmic-comp-config" }
 serde = "1"
+png = "0.18"
+tokio = { version = "1", features = ["time"] }
 tracing = "0.1"
 xkbcommon = "0.9"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }

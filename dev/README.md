@@ -24,3 +24,8 @@ Each line is one shortcut:
   `LeftThird`, `CenterThird`, `RightThird`, `LeftTwoThirds`, `RightTwoThirds`, `Center`.
 
 Keep the `{` `}` around the list and the comma at the end of each line.
+
+## Screenshots
+
+`just screenshots` opens Snapfit for a few seconds, photographs each tab with the default
+settings, and saves them to `docs/images/`. Your own settings are not changed.

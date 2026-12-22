@@ -19,6 +19,13 @@ screen edge. Like [Rectangle](https://rectangleapp.com) for macOS, for COSMIC on
 - **Snap areas**: choose what each edge and corner does when you drag a window there
 - **Settings window and panel icon** to change shortcuts, gaps and more
 
+<img src="docs/images/shortcuts.png" alt="Keyboard Shortcuts tab" width="100%">
+
+<p>
+<img src="docs/images/snap-areas.png" alt="Snap Areas tab" width="49%">
+<img src="docs/images/settings.png" alt="Settings tab" width="49%">
+</p>
+
 ## Install
 
 Tested on Pop!_OS 24.04 (COSMIC 1.12, Wayland). Snapfit replaces COSMIC's compositor

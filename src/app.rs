@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::io;
+use std::path::PathBuf;
+use std::time::Duration;
 
 use cosmic::cosmic_config::{self, ConfigGet, ConfigSet, CosmicConfigEntry};
 use cosmic::cosmic_theme::{Theme, ThemeBuilder};
@@ -134,6 +136,8 @@ pub struct App {
     recording: Option<usize>,
     /// A message about the last change.
     notice: Option<String>,
+    /// Screenshot mode: save a picture of each tab here, then quit.
+    screenshot_dir: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone)]
@@ -151,6 +155,9 @@ pub enum Message {
     DoubleClickMaximize(bool),
     Gap(u32),
     RestoreDefaults,
+    /// Screenshot mode: show tab `n` and photograph it (3 = done)
+    ScreenshotTab(usize),
+    SaveScreenshot(usize, cosmic::iced::window::Screenshot),
 }
 
 impl cosmic::Application for App {
@@ -226,13 +233,23 @@ impl cosmic::Application for App {
             min_gap,
             recording: None,
             notice: None,
+            screenshot_dir: std::env::var_os("SNAPFIT_SCREENSHOT_DIR").map(PathBuf::from),
         };
         app.set_header_title("Snapfit".into());
         let title = match app.core.main_window_id() {
             Some(id) => app.set_window_title("Snapfit".into(), id),
             None => Task::none(),
         };
-        (app, title)
+        let screenshots = if app.screenshot_dir.is_some() {
+            // Show the defaults, not the user's own choices. Nothing is saved.
+            keys::reset_to_defaults(&mut app.custom, &app.defaults, &app.items);
+            app.snapping = SnappingConfig::default();
+            app.gap = 8.max(app.min_gap);
+            Task::done(cosmic::Action::App(Message::ScreenshotTab(0)))
+        } else {
+            Task::none()
+        };
+        (app, Task::batch([title, screenshots]))
     }
 
     fn update(&mut self, message: Message) -> Task<cosmic::Action<Message>> {
@@ -281,6 +298,13 @@ impl cosmic::Application for App {
             Message::Gap(gap) => {
                 self.gap = gap.max(self.min_gap);
                 set_gap(self.gap);
+            }
+            Message::ScreenshotTab(n) => return self.screenshot_tab(n),
+            Message::SaveScreenshot(n, shot) => {
+                if let Err(why) = self.save_screenshot(n, &shot) {
+                    tracing::error!(?why, "failed to save screenshot");
+                }
+                return Task::done(cosmic::Action::App(Message::ScreenshotTab(n + 1)));
             }
             Message::RestoreDefaults => {
                 keys::reset_to_defaults(&mut self.custom, &self.defaults, &self.items);
@@ -626,6 +650,44 @@ impl App {
             );
         self.save_shortcuts();
         self.stop_recording()
+    }
+
+    /// The tabs screenshot mode photographs, with their file names.
+    const SCREENSHOTS: [(Tab, &'static str); 3] = [
+        (Tab::Shortcuts, "shortcuts.png"),
+        (Tab::SnapAreas, "snap-areas.png"),
+        (Tab::Settings, "settings.png"),
+    ];
+
+    fn screenshot_tab(&mut self, n: usize) -> Task<cosmic::Action<Message>> {
+        let (Some((tab, _)), Some(id)) = (Self::SCREENSHOTS.get(n), self.core.main_window_id())
+        else {
+            return cosmic::iced::exit();
+        };
+        self.tab = *tab;
+        // give the window a moment to draw the tab before taking the picture
+        Task::future(tokio::time::sleep(Duration::from_millis(800)))
+            .then(move |()| cosmic::iced::window::screenshot(id))
+            .map(move |shot| cosmic::Action::App(Message::SaveScreenshot(n, shot)))
+    }
+
+    fn save_screenshot(
+        &self,
+        n: usize,
+        shot: &cosmic::iced::window::Screenshot,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let Some(dir) = &self.screenshot_dir else {
+            return Ok(());
+        };
+        std::fs::create_dir_all(dir)?;
+        let path = dir.join(Self::SCREENSHOTS[n].1);
+        let file = io::BufWriter::new(std::fs::File::create(&path)?);
+        let mut encoder = png::Encoder::new(file, shot.size.width, shot.size.height);
+        encoder.set_color(png::ColorType::Rgba);
+        encoder.set_depth(png::BitDepth::Eight);
+        encoder.write_header()?.write_image_data(&shot.rgba)?;
+        println!("saved {}", path.display());
+        Ok(())
     }
 
     fn stop_recording(&mut self) -> Task<cosmic::Action<Message>> {

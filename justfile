@@ -35,3 +35,8 @@ install: build-release
 uninstall:
     rm -f {{bin-dst}} {{desktop-dst}} {{icon-dst}}
     rm -f {{applet-bin-dst}} {{applet-desktop-dst}} {{symbolic-icon-dst}}
+
+# Retake the README screenshots (opens Snapfit for a few seconds, shows the defaults)
+screenshots:
+    cargo build
+    SNAPFIT_SCREENSHOT_DIR=docs/images ./target/debug/snapfit
