@@ -28,37 +28,46 @@ screen edge. Like [Rectangle](https://rectangleapp.com) for macOS, for COSMIC on
 
 ## Install
 
-Tested on Pop!_OS 24.04 (COSMIC 1.12, Wayland). Snapfit replaces COSMIC's compositor
-with a patched build, since only the compositor can move windows on Wayland.
+For **Pop!_OS 24.04** (64-bit) with **COSMIC 1.12**. Download both `.deb` files from the
+[latest release](https://github.com/eduardafa/snapfit/releases/latest), then in that folder:
 
 ```sh
-# 1. Tools (Rust + build dependencies)
+sudo apt update && sudo apt full-upgrade     # bring COSMIC up to date first
+sudo apt install ./cosmic-comp_*_amd64.deb ./snapfit_*_amd64.deb
+sudo apt-mark hold cosmic-comp               # keep Pop!_OS updates from replacing it
+```
+
+Then log out and back in, add the panel icon in **COSMIC Settings → Desktop → Panel →
+Configure panel applets → Add applet → Snapfit**, and click **Settings → Restore** in
+Snapfit to set up the shortcuts.
+
+Snapfit replaces COSMIC's compositor with a patched build, since only the compositor can
+move windows on Wayland. **To uninstall:**
+
+```sh
+sudo apt remove snapfit
+sudo apt-mark unhold cosmic-comp
+sudo apt install --allow-downgrades cosmic-comp=<version from: apt-cache policy cosmic-comp>
+```
+
+<details>
+<summary>Build from source instead</summary>
+
+```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 sudo apt install cmake just pkg-config libegl1-mesa-dev libfontconfig-dev libgbm-dev \
   libinput-dev libpixman-1-dev libseat-dev libsystemd-dev libudev-dev libwayland-dev \
   libxcb1-dev libxkbcommon-dev libdisplay-info-dev
-
-# 2. Code: the three repositories side by side
 git clone https://github.com/eduardafa/snapfit.git app
 git clone -b rectangle-snapping https://github.com/eduardafa/cosmic-comp.git
 git clone -b rectangle-snapping https://github.com/eduardafa/cosmic-settings-daemon.git
-
-# 3. Compositor (update COSMIC first)
-sudo apt update && sudo apt full-upgrade
-app/packaging/build-cosmic-comp-deb.sh
-sudo apt install ./cosmic-comp/target/deb/cosmic-comp_*_amd64.deb
-sudo apt-mark hold cosmic-comp
-
-# 4. App and panel icon (no sudo)
-cd app && just install
+app/packaging/build-cosmic-comp-deb.sh    # prints the compositor .deb
+app/packaging/build-snapfit-deb.sh        # prints the app .deb
 ```
 
-Then log out and back in, add the panel icon in **COSMIC Settings → Desktop → Panel → Configure panel applets →
-Add applet → Snapfit**, and click **Settings → Restore** in Snapfit to set up the
-shortcuts.
+Then install the two `.deb` files as above.
 
-**To uninstall**, run `just uninstall`, then put back Pop!_OS's compositor:
-`sudo apt-mark unhold cosmic-comp && sudo apt install --allow-downgrades cosmic-comp=<version from apt-cache policy cosmic-comp>`.
+</details>
 
 ## Default shortcuts
 
